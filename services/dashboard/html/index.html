@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyServer — home services</title>
+<style>
+  :root { --bg:#0f1115; --card:#171a21; --line:#262b35; --fg:#e6e9ef; --dim:#8b93a3; --ok:#3fb950; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:48px 24px; background:var(--bg); color:var(--fg);
+         font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; }
+  .wrap { max-width:720px; margin:0 auto; }
+  h1 { margin:0 0 4px; font-size:28px; letter-spacing:-0.02em; }
+  .sub { color:var(--dim); margin:0 0 32px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px;
+          padding:20px 22px; margin-bottom:14px; }
+  .row { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+  .name { font-weight:600; }
+  .path { color:var(--dim); font-family:ui-monospace,"Cascadia Code",Consolas,monospace; font-size:13px; }
+  .dot { width:8px; height:8px; border-radius:50%; background:var(--ok); display:inline-block; margin-right:8px; }
+  .hint { color:var(--dim); font-size:14px; margin-top:28px; }
+  code { background:#0b0d11; border:1px solid var(--line); border-radius:5px;
+         padding:2px 6px; font-family:ui-monospace,Consolas,monospace; font-size:13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>MyServer</h1>
+  <p class="sub">Home services host · reachable only from this machine (127.0.0.1:8080)</p>
+
+  <div class="card">
+    <div class="row">
+      <div><span class="dot"></span><span class="name">dashboard</span></div>
+      <span class="path">/</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <div><span class="dot"></span><span class="name">edge health</span></div>
+      <span class="path"><a href="/healthz" style="color:#6ea8fe">/healthz</a></span>
+    </div>
+  </div>
+
+  <p class="hint">
+    Add a service: copy the commented block in <code>docker-compose.yml</code>,
+    add a matching <code>location</code> in <code>edge/nginx.conf</code>,
+    then <code>docker compose up -d</code>.
+  </p>
+</div>
+</body>
+</html>

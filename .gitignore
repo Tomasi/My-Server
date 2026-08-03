@@ -1,0 +1,18 @@
+# Secrets — never commit these
+.env
+*.env
+!.env.example
+secrets/
+*.key
+*.pem
+*.crt
+
+# Runtime data
+data/
+logs/
+*.log
+
+# OS noise
+Thumbs.db
+desktop.ini
+.DS_Store
